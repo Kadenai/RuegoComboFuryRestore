@@ -1,0 +1,43 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+
+    <Title>Ruego Combo Fury Restore</Title>
+    <Product>Ruego Combo Fury Restore</Product>
+    <Authors>Levi</Authors>
+    <Company>Levi</Company>
+    <Description>Restores Ruego al Alba's old behavior by refilling its fury when the final combo hit lands.</Description>
+    <Version>1.0.0</Version>
+
+    <AssemblyName>RuegoComboFuryRestore</AssemblyName>
+    <RootNamespace>BlasII.RuegoComboFuryRestore</RootNamespace>
+    <TargetName>RuegoComboFuryRestore</TargetName>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="BlasII.GameLibs" Version="2.2.0" PrivateAssets="all" />
+    <PackageReference Include="Il2CppInterop.Runtime" Version="1.4.5" PrivateAssets="all" />
+    <PackageReference Include="LavaGang.MelonLoader" Version="0.6.1" PrivateAssets="all" />
+    <PackageReference Include="Lib.Harmony" Version="2.2.2" PrivateAssets="all" />
+  </ItemGroup>
+
+  <Target Name="AddGeneratedModInfo" BeforeTargets="BeforeCompile;CoreCompile" Inputs="$(MSBuildAllProjects)" Outputs="$(IntermediateOutputPath)ModInfo.cs">
+    <PropertyGroup>
+      <GeneratedText>
+        <![CDATA[ namespace $(RootNamespace) { internal static class ModInfo { public const string MOD_ID = "$(AssemblyName)"%3B public const string MOD_NAME = "$(Product)"%3B public const string MOD_AUTHOR = "$(Company)"%3B public const string MOD_VERSION = "$(Version)"%3B } } ]]>
+      </GeneratedText>
+      <GeneratedFilePath>$(IntermediateOutputPath)ModInfo.cs</GeneratedFilePath>
+    </PropertyGroup>
+
+    <ItemGroup>
+      <Compile Include="$(GeneratedFilePath)" />
+      <FileWrites Include="$(GeneratedFilePath)" />
+    </ItemGroup>
+    <WriteLinesToFile Lines="$(GeneratedText)" File="$(GeneratedFilePath)" WriteOnlyWhenDifferent="true" Overwrite="true" />
+  </Target>
+
+</Project>
